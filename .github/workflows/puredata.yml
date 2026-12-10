@@ -89,10 +89,11 @@ jobs:
         uses: actions/checkout@v7
       - name: ASIOSDK
         run: |
-          wget -q -O asiosdk.zip https://www.steinberg.net/asiosdk
-          unzip -q asiosdk.zip -d asio
-          i=0; for f in asio/*/; do test -d "${f}" || break; echo "${f}"; until mv -v "${f%/}" asio/ASIOSDK; do echo "trying $i"; sleep 1; i=$((i+1)); if [ $i -ge 10 ]; then echo "giving up"; break; fi; done; done
-          rm -f asiosdk.zip
+          mkdir -p .github/tmp/asio
+          wget -q -O .github/tmp/asiosdk.zip https://www.steinberg.net/asiosdk
+          unzip -q .github/tmp/asiosdk.zip -d .github/tmp/asio
+          i=0; for f in .github/tmp/asio/*/; do test -d "${f}" || break; echo "${f}"; until mv -v "${f%/}" asio/ASIOSDK; do echo "trying $i"; sleep 1; i=$((i+1)); if [ $i -ge 10 ]; then echo "giving up"; break; fi; done; done
+          rm -rf .github/tmp/asio
       - name: Configure
         run: |
           ./autogen.sh
@@ -241,10 +242,11 @@ jobs:
            pacman.exe -S --noconfirm --noprogressbar wget unzip
       - name: ASIOSDK
         run: |
-          wget -q -O asiosdk.zip https://www.steinberg.net/asiosdk
-          unzip -q asiosdk.zip -d asio
-          i=0; for f in asio/*/; do test -d "${f}" || break; echo "${f}"; until mv -v "${f%/}" asio/ASIOSDK; do echo "trying $i"; sleep 1; i=$((i+1)); if [ $i -ge 10 ]; then echo "giving up"; break; fi; done; done
-          rm -f asiosdk.zip
+          mkdir -p .github/tmp/asio
+          wget -q -O .github/tmp/asiosdk.zip https://www.steinberg.net/asiosdk
+          unzip -q .github/tmp/asiosdk.zip -d .github/tmp/asio
+          i=0; for f in .github/tmp/asio/*/; do test -d "${f}" || break; echo "${f}"; until mv -v "${f%/}" asio/ASIOSDK; do echo "trying $i"; sleep 1; i=$((i+1)); if [ $i -ge 10 ]; then echo "giving up"; break; fi; done; done
+          rm -rf .github/tmp/asio
       - name: Build
         run: |
           make -C src -f makefile.mingw
