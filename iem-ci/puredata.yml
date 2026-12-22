@@ -625,11 +625,13 @@ w32installer:
     - w64installer
   rules:
     - *rules_base
-    - when: on_success
+    - if: $PD_MERGED_INSTALLER != "1"
+      needs: ['w32']
+    - if: $PD_MERGED_INSTALLER == "1"
+      needs: ['w32', 'w32_pd64']
+    - when: never
   variables:
     installersuffix: "-i386"
-  needs:
-    - w32
 
 w64installer_pd64:
   extends:
@@ -639,11 +641,12 @@ w64installer_pd64:
     - if: $PD_MERGED_INSTALLER != "1"
       needs: ['w64_pd64']
     - when: never
-  needs:
-    - w64_pd64
 
 w32installer_pd64:
   extends:
     - w32installer
-  needs:
-    - w32_pd64
+  rules:
+    - *rules_base
+    - if: $PD_MERGED_INSTALLER != "1"
+      needs: ['w32_pd64']
+    - when: never
