@@ -591,8 +591,13 @@ w64installer:
   variables:
     versionsuffix: ""
     installersuffix: ""
-  needs:
-    - w64
+  rules:
+    - *rules_base
+    - if: $PD_MERGED_INSTALLER != "1"
+      needs: ['w64']
+    - if: $PD_MERGED_INSTALLER == "1"
+      needs: ['w64', 'w64_pd64']
+    - when: never
   allow_failure: true
   stage: deploy
   extends:
@@ -618,6 +623,9 @@ w64installer:
 w32installer:
   extends:
     - w64installer
+  rules:
+    - *rules_base
+    - when: on_success
   variables:
     installersuffix: "-i386"
   needs:
@@ -626,8 +634,14 @@ w32installer:
 w64installer_pd64:
   extends:
     - w64installer
+  rules:
+    - *rules_base
+    - if: $PD_MERGED_INSTALLER != "1"
+      needs: ['w64_pd64']
+    - when: never
   needs:
     - w64_pd64
+
 w32installer_pd64:
   extends:
     - w32installer
