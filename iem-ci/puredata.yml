@@ -15,6 +15,11 @@ variables:
   PD_FLOATSIZE:
     value: 32
     description: "bitsize of Pd's floating point representation (32 or 64)"
+
+  PD_MERGED_INSTALLER:
+    value: 0
+    description: "set to '1' to create merged installers for Pd32 and Pd64"
+
   IEM_CI_JOBS:
     value: ""
     description: "space-separated list of jobs to run (leave empty to select ALL jobs)"
